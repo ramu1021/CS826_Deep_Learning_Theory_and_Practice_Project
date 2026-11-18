@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and artifacts (keep DIV2K and checkpoints out of git)
+data/div2k/
+data/manifests/private/
+checkpoints/
+runs/
+wandb/
+docs/logs/
+*.pt
+*.pth
+*.ckpt

@@ -1,0 +1,1 @@
+# Architecture families: autoencoder, dncnn, unet, mprnet_lite, restormer_lite.

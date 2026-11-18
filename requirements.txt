@@ -1,0 +1,8 @@
+# Pin versions after Day 1 environment sync (Colab vs local).
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+pillow>=10.0
+tqdm>=4.65
+# scikit-image>=0.21  # SSIM if not using torchmetrics
+# lpips>=0.1.4          # optional perceptual metric

@@ -1,0 +1,1 @@
+# Shared training loop, checkpointing, curve logging.

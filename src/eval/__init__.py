@@ -1,0 +1,1 @@
+# PSNR, SSIM, optional LPIPS, runtime measurement.
