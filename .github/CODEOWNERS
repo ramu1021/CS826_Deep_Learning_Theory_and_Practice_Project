@@ -1,0 +1,16 @@
+# Default: project lead reviews structural changes
+* @jaswanth-ram-sai-lanka
+
+# Replace @handles with real GitHub usernames on Day 1
+
+/docs/team/ @jaswanth-ram-sai-lanka
+/src/data/ @jaswanth-ram-sai-lanka @ashwini-balasubramanian @pranesh-mohan
+
+/src/models/autoencoder/ @pranesh-mohan @jayasuriya-asirvatham
+/src/models/dncnn/ @karishma-ramesh @agaramuthalvan-puvanasigamani
+/src/models/unet/ @jaswanth-ram-sai-lanka @karishma-ramesh
+/src/models/mprnet_lite/ @jaswanth-ram-sai-lanka @pranesh-mohan
+/src/models/restormer_lite/ @pranesh-mohan @ashwini-balasubramanian
+
+/src/eval/ @agaramuthalvan-puvanasigamani @jayasuriya-asirvatham
+/notebooks/ @jaswanth-ram-sai-lanka
