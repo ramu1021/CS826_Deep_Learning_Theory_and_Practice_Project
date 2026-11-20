@@ -14,4 +14,6 @@ Then open **your** file below — it explains the project, your tasks, and what 
 
 **Shared:** [`CHECKLISTS.md`](CHECKLISTS.md) · [`../PROJECT.md`](../PROJECT.md) · [`../CONTRIBUTING.md`](../CONTRIBUTING.md)
 
+**10-day GitHub tasks:** [`GITHUB_TASKS.md`](GITHUB_TASKS.md) (one issue per person — group tasks, day by day)
+
 These guides are **internal** — do not copy them into the assessed report.
