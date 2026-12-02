@@ -1,49 +1,35 @@
-# Your guide — Jaswanth Ram Sai Lanka
+# Jaswanth Ram Sai Lanka — personal guide
 
-Internal only — do not paste into the assessed report.
-
----
+Internal only. Do not paste into the assessed report.
 
 ## Role
 
-Help the group stay on track, co-build **U-Net** and **MPRNet-lite**, and work in the **data trio** with Ashwini and Pranesh.
+Help keep the group on track. Work in the **data trio** (with Ashwini, Pranesh). Build **U-Net** with Karishma and **MPRNet-lite** with Pranesh.
 
-Because time is tight, you also ran a **first shared train/compare** on CPU so everyone has something to pull. That is scaffolding for the team — not “I did all five models alone.” Pairs still own their nets; QA still reviews.
+Because time was short, a first shared train/compare was run on one laptop so the repo works for everyone. That is group scaffolding — **not** “I own all five models.”
 
----
+## Your main jobs
 
-## Your main ownership
+- Data lists, seeds, leak check (with trio)  
+- U-Net + MPRNet-lite (with your pairs)  
+- Help intro / abstract later  
+- Help merge the final notebook  
 
-| Area | With |
-|------|------|
-| Data manifests / seeds / leak check | Ashwini, Pranesh |
-| U-Net | Karishma (QA: Jayasuriya) |
-| MPRNet-lite | Pranesh (QA: AGARAMUTHALVAN) |
-| Intro + abstract help (Day 9) | whole group |
-| Glue final notebook (Day 8) | whole group |
+Report notes for everyone: [`report/`](report/README.md)
 
-Other models (AE, DnCNN, Restormer): support / review — owners are the assigned pairs.
-
----
-
-## Useful commands
+## Commands
 
 ```
 .\.venv\Scripts\python -m src.data.audit_leakage
-.\.venv\Scripts\python -m src.train.smoke gate
+.\.venv\Scripts\python -m src.train.smoke unet
 .\.venv\Scripts\python -m src.train.train_lite unet --manifest v1.0 --save checkpoints/unet_v1.pt
-.\.venv\Scripts\python -m src.eval.compare
 ```
 
-Logs and table: [`CHECKLISTS.md`](CHECKLISTS.md) · [`runs/comparison.csv`](../runs/comparison.csv)
+## Still open
 
----
+- [ ] QA comments on GitHub  
+- [ ] Pair check with Karishma / Pranesh  
+- [ ] Write intro/abstract yourself (no GenAI for submit)  
+- [ ] Final notebook with the group  
 
-## Still open for you
-
-- [ ] QA comments on GitHub for U-Net / MPRNet  
-- [ ] Pair sessions with Karishma / Pranesh if they want changes  
-- [ ] Day 8 notebook merge  
-- [ ] Write intro/abstract **yourself** (no GenAI for submission)
-
-**Also:** [`CONTRIBUTING.md`](../CONTRIBUTING.md) · [`PROJECT.md`](../PROJECT.md)
+More: [`CHECKLISTS.md`](CHECKLISTS.md) · [`../PROJECT.md`](../PROJECT.md)

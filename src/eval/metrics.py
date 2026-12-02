@@ -9,7 +9,7 @@ def psnr(pred, target, eps=1e-8):
 
 
 def ssim_simple(pred, target, eps=1e-8):
-    # small SSIM for coursework — not the full multi-scale paper version
+    # simple SSIM (good enough for our coursework table)
     pred = pred.clamp(0, 1)
     target = target.clamp(0, 1)
     c1 = 0.01 ** 2

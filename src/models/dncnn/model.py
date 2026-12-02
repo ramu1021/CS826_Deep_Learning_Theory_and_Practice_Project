@@ -1,15 +1,11 @@
-"""DnCNN-style residual CNN — predicts residual added to input."""
-
-from __future__ import annotations
-
 import torch
 import torch.nn as nn
 
 
 class DnCNNLite(nn.Module):
-    def __init__(self, channels: int = 3, width: int = 64, depth: int = 7):
+    def __init__(self, channels=3, width=64, depth=7):
         super().__init__()
-        layers: list[nn.Module] = [
+        layers = [
             nn.Conv2d(channels, width, 3, padding=1),
             nn.ReLU(inplace=True),
         ]

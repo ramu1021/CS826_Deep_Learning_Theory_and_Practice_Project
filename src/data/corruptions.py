@@ -1,17 +1,13 @@
-"""Synthetic degradations on tensors in [0, 1], shape (C, H, W)."""
-
-from __future__ import annotations
-
 import torch
 import torch.nn.functional as F
 
 
-def add_gaussian_noise(x: torch.Tensor, sigma: float = 0.05, generator: torch.Generator | None = None) -> torch.Tensor:
+def add_gaussian_noise(x, sigma=0.05, generator=None):
     noise = torch.randn(x.shape, generator=generator, device=x.device, dtype=x.dtype) * sigma
     return (x + noise).clamp(0.0, 1.0)
 
 
-def gaussian_blur(x: torch.Tensor, kernel_size: int = 5, sigma: float = 1.2) -> torch.Tensor:
+def gaussian_blur(x, kernel_size=5, sigma=1.2):
     k = kernel_size if kernel_size % 2 == 1 else kernel_size + 1
     coords = torch.arange(k, dtype=x.dtype, device=x.device) - k // 2
     g1 = torch.exp(-(coords**2) / (2 * sigma**2))
@@ -21,15 +17,11 @@ def gaussian_blur(x: torch.Tensor, kernel_size: int = 5, sigma: float = 1.2) -> 
     return F.conv2d(x.unsqueeze(0), g2, padding=k // 2, groups=x.shape[0]).squeeze(0).clamp(0.0, 1.0)
 
 
-def low_light(x: torch.Tensor, gamma: float = 1.8) -> torch.Tensor:
+def low_light(x, gamma=1.8):
     return (x ** gamma).clamp(0.0, 1.0)
 
 
-def apply_degradations(
-    clean: torch.Tensor,
-    names: list[str],
-    generator: torch.Generator | None = None,
-) -> torch.Tensor:
+def apply_degradations(clean, names, generator=None):
     y = clean.clone()
     for name in names:
         if name == "noise":

@@ -8,7 +8,8 @@
 | [`PROJECT.md`](PROJECT.md) | Module rules, datasets, anti-leakage, GenAI |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Squads, git, 10-day plan |
 | [`docs/CHECKLISTS.md`](docs/CHECKLISTS.md) | Standup, logs, submission |
-| [`docs/GITHUB_TASKS.md`](docs/GITHUB_TASKS.md) | **10-day GitHub Issues (per person)** |
+| [`docs/report/`](docs/report/README.md) | **Notes to write the assessed report** |
+| [`docs/GITHUB_TASKS.md`](docs/GITHUB_TASKS.md) | GitHub issues map |
 
 This repo is **internal planning** — not your assessed report.
 

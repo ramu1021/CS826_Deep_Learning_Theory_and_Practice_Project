@@ -17,7 +17,7 @@ class ConvBlock(nn.Module):
 
 
 class UNetLite(nn.Module):
-    # skips = concat (chat with Karishma — we can try add later if time)
+    # skips use concat
     def __init__(self, in_channels=3, out_channels=3, base=32):
         super().__init__()
         self.enc1 = ConvBlock(in_channels, base)

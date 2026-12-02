@@ -1,13 +1,9 @@
-"""Compact conv autoencoder for 128x128 RGB restoration."""
-
-from __future__ import annotations
-
 import torch
 import torch.nn as nn
 
 
 class ConvAutoencoderLite(nn.Module):
-    def __init__(self, in_channels: int = 3, base: int = 32):
+    def __init__(self, in_channels=3, base=32):
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Conv2d(in_channels, base, 3, stride=2, padding=1),
@@ -26,5 +22,4 @@ class ConvAutoencoderLite(nn.Module):
         )
 
     def forward(self, x):
-        z = self.encoder(x)
-        return torch.sigmoid(self.decoder(z))
+        return torch.sigmoid(self.decoder(self.encoder(x)))

@@ -1,4 +1,4 @@
-# train all 5 then compare  (use project venv)
+# train all 5 then compare
 # .\.venv\Scripts\python -m src.train.run_all
 
 import subprocess
