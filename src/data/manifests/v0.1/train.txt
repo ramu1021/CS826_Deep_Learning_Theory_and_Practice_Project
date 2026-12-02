@@ -1,0 +1,9 @@
+# DIV2K HR image IDs — train smoke split (v0.1). Full 70% list frozen at v1.0.
+0001
+0002
+0003
+0004
+0005
+0006
+0007
+0008

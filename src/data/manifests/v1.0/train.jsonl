@@ -1,0 +1,8 @@
+{"sample_id": "tr_001", "div2k_id": "0001", "degradations": ["noise"]}
+{"sample_id": "tr_002", "div2k_id": "0002", "degradations": ["blur"]}
+{"sample_id": "tr_003", "div2k_id": "0003", "degradations": ["low_light"]}
+{"sample_id": "tr_004", "div2k_id": "0004", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_005", "div2k_id": "0005", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_006", "div2k_id": "0006", "degradations": ["blur"]}
+{"sample_id": "tr_007", "div2k_id": "0007", "degradations": ["noise"]}
+{"sample_id": "tr_008", "div2k_id": "0008", "degradations": ["low_light"]}

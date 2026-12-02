@@ -1,0 +1,4 @@
+{"sample_id": "va_001", "div2k_id": "0801", "degradations": ["noise"]}
+{"sample_id": "va_002", "div2k_id": "0802", "degradations": ["blur"]}
+{"sample_id": "va_003", "div2k_id": "0803", "degradations": ["low_light"]}
+{"sample_id": "va_004", "div2k_id": "0804", "degradations": ["noise", "blur"]}

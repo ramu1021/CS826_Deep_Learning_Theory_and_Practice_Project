@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "purpose": "Day 1-2 smoke — synthetic patches. Trio replaces with DIV2K paths in v1.0.",
+  "split_ratio": { "train": 0.7, "val": 0.15, "test": 0.15 },
+  "patch_size": 128,
+  "seeds": {
+    "global": 82610,
+    "noise": 82611,
+    "blur": 82612,
+    "low_light": 82613
+  },
+  "held_out_combo_test_only": ["low_light", "blur"]
+}

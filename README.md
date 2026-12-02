@@ -76,6 +76,8 @@ src/data/   src/models/<name>/   src/train/   src/eval/
 notebooks/                    requirements.txt
 ```
 
+**Smoke:** `python -m src.train.smoke gate` · **My models train:** `python -m src.train.train_lite unet --manifest v1.0`
+
 ---
 
 ## New teammate — 3 steps

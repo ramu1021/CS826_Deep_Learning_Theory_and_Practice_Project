@@ -1,0 +1,5 @@
+{"sample_id": "te_001", "div2k_id": "0701", "degradations": ["noise"]}
+{"sample_id": "te_002", "div2k_id": "0702", "degradations": ["blur"]}
+{"sample_id": "te_003", "div2k_id": "0703", "degradations": ["low_light"]}
+{"sample_id": "te_004", "div2k_id": "0704", "degradations": ["low_light", "blur"]}
+{"sample_id": "te_005", "div2k_id": "0705", "degradations": ["noise", "blur"]}

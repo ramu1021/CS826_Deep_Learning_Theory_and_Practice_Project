@@ -1,0 +1,6 @@
+# Held-out image IDs from train range (15% smoke list). te_004 = low_light+blur in JSONL only.
+0701
+0702
+0703
+0704
+0705

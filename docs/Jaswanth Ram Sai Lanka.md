@@ -145,9 +145,9 @@ Make the model smaller (fewer channels/layers), document in CHECKLISTS, re-run s
 
 ## Before you train anything — checklist
 
-- [ ] Data trio agreed seeds and splits  
-- [ ] Held-out **low-light + blur** checked  
-- [ ] DIV2K noted in [`CHECKLISTS.md`](CHECKLISTS.md)  
-- [ ] Jayasuriya or AGARAMUTHALVAN signed Day 2 smoke for your models  
+- [x] Data trio agreed seeds and splits (see CHECKLISTS — DIV2K zip still pending)  
+- [x] Held-out **low-light + blur** checked (`python -m src.data.audit_leakage`)  
+- [x] DIV2K noted in [`CHECKLISTS.md`](CHECKLISTS.md)  
+- [ ] Jayasuriya or AGARAMUTHALVAN signed Day 2 smoke on GitHub PR  
 
 **Also read:** [`CONTRIBUTING.md`](../CONTRIBUTING.md) · [`PROJECT.md`](../PROJECT.md)

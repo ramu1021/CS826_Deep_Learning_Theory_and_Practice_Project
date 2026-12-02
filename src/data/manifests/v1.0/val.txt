@@ -1,0 +1,5 @@
+# DIV2K valid HR IDs — val smoke split (v0.1)
+0801
+0802
+0803
+0804
