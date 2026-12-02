@@ -1,6 +1,7 @@
-# python -m src.train.train_lite unet --manifest v1.0 --epochs 5 --max-batches 4
+# python -m src.train.train_lite unet --manifest v1.0 --epochs 15 --save checkpoints/unet.pt
 
 import argparse
+import time
 from pathlib import Path
 
 import torch
@@ -10,42 +11,57 @@ from torch.utils.data import DataLoader
 from src.data.config import MANIFEST_DIR
 from src.data.dataset import ManifestSyntheticDataset
 from src.eval.metrics import psnr
+from src.models.autoencoder.model import ConvAutoencoderLite
+from src.models.dncnn.model import DnCNNLite
 from src.models.mprnet_lite.model import MPRNetLite
+from src.models.restormer_lite.model import RestormerLite
 from src.models.unet.model import UNetLite
 
-MODELS = {"unet": UNetLite, "mprnet": MPRNetLite}
+MODELS = {
+    "autoencoder": ConvAutoencoderLite,
+    "dncnn": DnCNNLite,
+    "unet": UNetLite,
+    "mprnet": MPRNetLite,
+    "restormer": RestormerLite,
+}
 
 
-def loader(split, manifest, batch_size):
+def make_loader(split, manifest, batch_size, shuffle):
     path = Path(MANIFEST_DIR).parent / manifest / f"{split}.jsonl"
-    ds = ManifestSyntheticDataset(path)
-    return DataLoader(ds, batch_size=batch_size, shuffle=(split == "train"))
+    ds = ManifestSyntheticDataset(path, patches_per_row=1)
+    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle, num_workers=0)
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("model", choices=list(MODELS))
     p.add_argument("--manifest", default="v1.0")
-    p.add_argument("--epochs", type=int, default=3)
+    p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--batch-size", type=int, default=2)
     p.add_argument("--lr", type=float, default=1e-3)
-    p.add_argument("--max-batches", type=int, default=4)
+    p.add_argument("--max-batches", type=int, default=0, help="0 = use full loader")
     p.add_argument("--save", default="")
     args = p.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    device = torch.device("cpu")
     model = MODELS[args.model]().to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     loss_fn = nn.L1Loss()
-    train_ld = loader("train", args.manifest, args.batch_size)
-    val_ld = loader("val", args.manifest, args.batch_size)
+
+    train_ld = make_loader("train", args.manifest, args.batch_size, True)
+    val_ld = make_loader("val", args.manifest, args.batch_size, False)
+
+    best_val = 1e9
+    best_state = None
+    t0 = time.time()
 
     for ep in range(1, args.epochs + 1):
         model.train()
         tr = 0.0
         n = 0
         for i, (deg, clean) in enumerate(train_ld):
-            if i >= args.max_batches:
+            if args.max_batches and i >= args.max_batches:
                 break
             deg, clean = deg.to(device), clean.to(device)
             opt.zero_grad()
@@ -57,11 +73,12 @@ def main():
         tr /= max(n, 1)
 
         model.eval()
-        vl, vp = 0.0, 0.0
+        vl = 0.0
+        vp = 0.0
         m = 0
         with torch.no_grad():
             for i, (deg, clean) in enumerate(val_ld):
-                if i >= args.max_batches:
+                if args.max_batches and i >= args.max_batches:
                     break
                 deg, clean = deg.to(device), clean.to(device)
                 out = model(deg)
@@ -70,12 +87,19 @@ def main():
                 m += 1
         vl /= max(m, 1)
         vp /= max(m, 1)
-        print(f"ep {ep} train L1={tr:.4f} val L1={vl:.4f} val PSNR={vp:.2f}")
+        print(f"{args.model} ep {ep}/{args.epochs} trainL1={tr:.4f} valL1={vl:.4f} valPSNR={vp:.2f}")
 
+        if vl < best_val:
+            best_val = vl
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+
+    if best_state is not None:
+        model.load_state_dict(best_state)
     if args.save:
         Path(args.save).parent.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), args.save)
-        print("saved", args.save)
+        print("saved best val checkpoint", args.save)
+    print(f"done in {time.time()-t0:.1f}s")
 
 
 if __name__ == "__main__":

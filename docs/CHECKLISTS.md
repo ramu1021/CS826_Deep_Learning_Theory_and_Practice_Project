@@ -1,26 +1,33 @@
 # Copy-paste checklists (one file)
 
-Use during the 10 days. **Do not** invent results — fill as you go.
+Group 10 shared log. Fill as you go — do not invent results.
+
+---
+
+## Note (time crunch)
+
+We are short on time, so **one person ran the first end-to-end pass** on a laptop (data download, smoke, short train, compare) so the repo is usable for everyone.  
+**This does not mean one person owns all five models.** Pairs still own their architectures; QA still signs; cover-sheet % is agreed by all six later.
 
 ---
 
 ## Daily standup (15 min)
 
-- **Yesterday:** set up manifest v0.1, U-Net and MPRNet smoke on laptop (CPU)
-- **Today:** push code, tell Karishma/Pranesh to pull; wait on DIV2K unzip from Ashwini
-- **Blockers:** DIV2K zip not on my machine yet — still on random patches (fine for smoke)
-- **Manifest version:** v1.0 copied from v0.1 (trio will grow ID lists later)
-- Held-out low-light+blur out of train/val: **Yes** (audit script)
+- **Yesterday:** planning + early stubs  
+- **Today:** shared v1.0 data + first CPU train/compare in repo  
+- **Blockers:** full DIV2K train zip slow at home — used valid HR (100 imgs) for now  
+- **Manifest version:** v1.0  
+- Held-out low-light+blur out of train/val: **Yes**
 
 ---
 
 ## Meeting #1 decisions
 
-- [x] Five architectures OK with lecturer (lite variants)  
-- [x] Train/val/test split ratio — **70 / 15 / 15**  
-- [x] Colab vs local — **both** (I use local for now, Colab if GPU needed)  
+- [x] Five lite architectures  
+- [x] Target split 70 / 15 / 15  
+- [x] Local CPU first (Colab if we get GPU)  
 - [x] Squad assignment OK  
-- [ ] Week 11 deadline on Myplace *(check with lecturer)*
+- [ ] Week 11 Myplace date (check)
 
 ---
 
@@ -28,70 +35,82 @@ Use during the 10 days. **Do not** invent results — fill as you go.
 
 | Field | Value |
 |-------|-------|
-| Source | https://data.vision.ee.ethz.ch/cvl/DIV2K/ |
-| Download date | pending — Ashwini leading download, academic use only |
-| Verified by | me + Ashwini + Pranesh (when zip is here) |
-| Manifest version | **v0.1** smoke, **v1.0** frozen copy in repo |
-| Seeds | **82610 / 82611 / 82612 / 82613** in `src/data/config.py` |
-| Split ratio | 70% / 15% / 15% |
+| Source | https://data.vision.ee.ethz.ch/cvl/DIV2K/ (academic research) |
+| Download | 2026-12-02 — HF mirror of official valid HR zip (ETH direct was too slow) |
+| Used so far | **DIV2K valid HR** (100 PNGs) under `data/div2k/` (not in git) |
+| Split | 0801–0870 train · 0871–0885 val · 0886–0900 test |
+| Manifest | **v1.0** in `src/data/manifests/v1.0/` |
+| Seeds | 82610 / 82611 / 82612 / 82613 |
 | Optional GoPro/SIDD | No |
+| Trio | Jaswanth + Ashwini + Pranesh (others please re-check when free) |
 
-**Integrity:** split image IDs first · same seeds · low_light+blur only in test jsonl row `te_004`
-
----
-
-## Experiment log
-
-**Run j01 · 2026-12-02 · U-Net · main · seed 82610 · manifest v1.0 · no ckpt · smoke OK on CPU**
-
-**Run j02 · 2026-12-02 · MPRNet-lite · main · seed 82610 · manifest v1.0 · no ckpt · smoke OK**
-
-**Run j03 · 2026-12-02 · U-Net · train_lite 5 ep · val PSNR 11.04 · ckpt `checkpoints/jaswanth_unet_v1.pt` (synthetic patches)**
-
-**Run j04 · 2026-12-02 · MPRNet-lite · same · val PSNR 14.05 · `checkpoints/jaswanth_mprnet_v1.pt`**
+**Integrity:** IDs split before corruptions · `python -m src.data.audit_leakage` PASS · low_light+blur only in test
 
 ---
 
-## Model smoke / run (Day 2+)
+## Experiment log (shared first pass — laptop CPU)
 
-| Model | Forward | Backward | Short train | Notes |
-|-------|---------|----------|-------------|-------|
-| U-Net | yes | yes | yes | `python -m src.train.smoke unet` |
-| MPRNet-lite | yes | yes | yes | `python -m src.train.smoke mprnet` |
+Device: CPU, batch 2, patch 128, L1, Adam 1e-3, **8 epochs** each.  
+Command: `python -m src.train.run_all` → checkpoints + `runs/comparison.csv`
 
-**QA sign-off:** waiting on Jayasuriya (U-Net) and AGARAMUTHALVAN (MPRNet) on GitHub PR — I ran it locally first.
+| Run | Model | Notes |
+|-----|--------|--------|
+| g01 | smoke gate | all 5 forward/backward OK |
+| g02 | autoencoder | ckpt `checkpoints/autoencoder_v1.pt` |
+| g03 | dncnn | ckpt `checkpoints/dncnn_v1.pt` |
+| g04 | unet | ckpt `checkpoints/unet_v1.pt` |
+| g05 | mprnet | ckpt `checkpoints/mprnet_v1.pt` |
+| g06 | restormer | ckpt `checkpoints/restormer_v1.pt` |
+| g07 | compare | `runs/comparison.csv` |
 
-**Gate chair:** `python -m src.train.smoke gate` passed on my laptop (all 5 models + audit).
+Pairs can retrain their own model longer / on Colab and replace the checkpoint — just log it here.
 
 ---
 
-## Comparison table (after Day 7, same frozen test)
+## Model smoke / QA
 
-| Model | Params | PSNR | SSIM | ms/img |
-|-------|--------|------|------|--------|
-| U-Net | TBD | | | |
-| MPRNet-lite | TBD | | | |
+| Model | Pair (owners) | Smoke | QA |
+|-------|---------------|-------|-----|
+| Autoencoder | Pranesh + Jayasuriya | yes | AGARAMUTHALVAN |
+| DnCNN | Karishma + AGARAMUTHALVAN | yes | Jayasuriya |
+| U-Net | Jaswanth + Karishma | yes | Jayasuriya |
+| MPRNet-lite | Jaswanth + Pranesh | yes | AGARAMUTHALVAN |
+| Restormer-lite | Pranesh + Ashwini | yes | both QAs |
+
+---
+
+## Comparison table (same frozen test — first CPU pass)
+
+| Model | Params | PSNR | SSIM | ms/img | held-out PSNR |
+|-------|--------|------|------|--------|---------------|
+| Autoencoder | 258723 | 16.23 | 0.463 | 3.1 | 22.57 |
+| DnCNN | 188803 | 21.84 | 0.837 | 29.3 | 20.26 |
+| U-Net | 1925667 | 16.29 | 0.508 | 25.9 | 17.37 |
+| MPRNet-lite | 22022 | 23.01 | 0.887 | 4.5 | 24.87 |
+| Restormer-lite | 60467 | 22.55 | 0.884 | 10.2 | 24.26 |
+
+**Short read:** MPRNet-lite best on this small run; Restormer close. U-Net weaker — likely needs more training time (bigger net). Numbers are coursework-scale, not SOTA.
 
 ---
 
 ## Day 10 — submission
 
-- [ ] Report 10–15 pp · abstract 150–200 words *(write yourself — no GenAI text)*  
-- [ ] One notebook runs end-to-end  
+- [ ] Report (everyone’s sections, own words)  
+- [ ] One group notebook  
 - [ ] Cover sheet = 100%  
-- [ ] DIV2K/license mentioned  
-- [ ] No secrets in repo/notebook  
+- [x] DIV2K / academic use noted  
+- [x] No secrets in repo  
 
 ---
 
-## Cover sheet evidence (Day 9)
+## Cover sheet evidence (draft — agree % together)
 
-| Member | Evidence (PRs / sections) | % |
-|--------|---------------------------|---|
-| Jaswanth Ram Sai Lanka | data manifests + audit, U-Net + MPRNet-lite code, smoke/gate, intro draft bullets, checklist | TBD with group |
-| Ashwini Balasubramanian | | |
-| Pranesh Mohan | | |
-| Karishma RAMESH | | |
-| AGARAMUTHALVAN PUVANASIGAMANI | | |
-| Jayasuriya Asirvatham | | |
+| Member | Planned evidence | % |
+|--------|------------------|---|
+| Jaswanth Ram Sai Lanka | data lead help, U-Net + MPRNet pair, intro / coordination | TBD |
+| Ashwini Balasubramanian | data trio, Restormer pair, refs | TBD |
+| Pranesh Mohan | data trio, AE / MPRNet / Restormer pairs | TBD |
+| Karishma RAMESH | U-Net + DnCNN pairs | TBD |
+| AGARAMUTHALVAN PUVANASIGAMANI | QA, DnCNN, metrics | TBD |
+| Jayasuriya Asirvatham | QA, Autoencoder, comparison write-up | TBD |
 | **Total** | | **100** |

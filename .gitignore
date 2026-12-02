@@ -226,9 +226,11 @@ __marimo__/
 data/div2k/
 data/manifests/private/
 checkpoints/
-runs/
 wandb/
 docs/logs/
 *.pt
 *.pth
 *.ckpt
+# keep runs/comparison.csv when we push later — ignore big junk only
+runs/*.png
+runs/*.jpg

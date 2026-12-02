@@ -76,7 +76,9 @@ src/data/   src/models/<name>/   src/train/   src/eval/
 notebooks/                    requirements.txt
 ```
 
-**Smoke:** `python -m src.train.smoke gate` · **My models train:** `python -m src.train.train_lite unet --manifest v1.0`
+**Setup (local):** `python -m venv .venv` then install from `requirements.txt` (+ torch).  
+**Smoke:** `.\.venv\Scripts\python -m src.train.smoke gate`  
+**Train all + compare:** `.\.venv\Scripts\python -m src.train.run_all` → `runs/comparison.csv`
 
 ---
 

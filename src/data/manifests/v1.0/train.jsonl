@@ -1,8 +1,70 @@
-{"sample_id": "tr_001", "div2k_id": "0001", "degradations": ["noise"]}
-{"sample_id": "tr_002", "div2k_id": "0002", "degradations": ["blur"]}
-{"sample_id": "tr_003", "div2k_id": "0003", "degradations": ["low_light"]}
-{"sample_id": "tr_004", "div2k_id": "0004", "degradations": ["noise", "blur"]}
-{"sample_id": "tr_005", "div2k_id": "0005", "degradations": ["noise", "low_light"]}
-{"sample_id": "tr_006", "div2k_id": "0006", "degradations": ["blur"]}
-{"sample_id": "tr_007", "div2k_id": "0007", "degradations": ["noise"]}
-{"sample_id": "tr_008", "div2k_id": "0008", "degradations": ["low_light"]}
+{"sample_id": "tr_001", "div2k_id": "0801", "degradations": ["noise"]}
+{"sample_id": "tr_002", "div2k_id": "0802", "degradations": ["blur"]}
+{"sample_id": "tr_003", "div2k_id": "0803", "degradations": ["low_light"]}
+{"sample_id": "tr_004", "div2k_id": "0804", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_005", "div2k_id": "0805", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_006", "div2k_id": "0806", "degradations": ["blur"]}
+{"sample_id": "tr_007", "div2k_id": "0807", "degradations": ["noise"]}
+{"sample_id": "tr_008", "div2k_id": "0808", "degradations": ["low_light"]}
+{"sample_id": "tr_009", "div2k_id": "0809", "degradations": ["noise"]}
+{"sample_id": "tr_010", "div2k_id": "0810", "degradations": ["blur"]}
+{"sample_id": "tr_011", "div2k_id": "0811", "degradations": ["low_light"]}
+{"sample_id": "tr_012", "div2k_id": "0812", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_013", "div2k_id": "0813", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_014", "div2k_id": "0814", "degradations": ["blur"]}
+{"sample_id": "tr_015", "div2k_id": "0815", "degradations": ["noise"]}
+{"sample_id": "tr_016", "div2k_id": "0816", "degradations": ["low_light"]}
+{"sample_id": "tr_017", "div2k_id": "0817", "degradations": ["noise"]}
+{"sample_id": "tr_018", "div2k_id": "0818", "degradations": ["blur"]}
+{"sample_id": "tr_019", "div2k_id": "0819", "degradations": ["low_light"]}
+{"sample_id": "tr_020", "div2k_id": "0820", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_021", "div2k_id": "0821", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_022", "div2k_id": "0822", "degradations": ["blur"]}
+{"sample_id": "tr_023", "div2k_id": "0823", "degradations": ["noise"]}
+{"sample_id": "tr_024", "div2k_id": "0824", "degradations": ["low_light"]}
+{"sample_id": "tr_025", "div2k_id": "0825", "degradations": ["noise"]}
+{"sample_id": "tr_026", "div2k_id": "0826", "degradations": ["blur"]}
+{"sample_id": "tr_027", "div2k_id": "0827", "degradations": ["low_light"]}
+{"sample_id": "tr_028", "div2k_id": "0828", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_029", "div2k_id": "0829", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_030", "div2k_id": "0830", "degradations": ["blur"]}
+{"sample_id": "tr_031", "div2k_id": "0831", "degradations": ["noise"]}
+{"sample_id": "tr_032", "div2k_id": "0832", "degradations": ["low_light"]}
+{"sample_id": "tr_033", "div2k_id": "0833", "degradations": ["noise"]}
+{"sample_id": "tr_034", "div2k_id": "0834", "degradations": ["blur"]}
+{"sample_id": "tr_035", "div2k_id": "0835", "degradations": ["low_light"]}
+{"sample_id": "tr_036", "div2k_id": "0836", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_037", "div2k_id": "0837", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_038", "div2k_id": "0838", "degradations": ["blur"]}
+{"sample_id": "tr_039", "div2k_id": "0839", "degradations": ["noise"]}
+{"sample_id": "tr_040", "div2k_id": "0840", "degradations": ["low_light"]}
+{"sample_id": "tr_041", "div2k_id": "0841", "degradations": ["noise"]}
+{"sample_id": "tr_042", "div2k_id": "0842", "degradations": ["blur"]}
+{"sample_id": "tr_043", "div2k_id": "0843", "degradations": ["low_light"]}
+{"sample_id": "tr_044", "div2k_id": "0844", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_045", "div2k_id": "0845", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_046", "div2k_id": "0846", "degradations": ["blur"]}
+{"sample_id": "tr_047", "div2k_id": "0847", "degradations": ["noise"]}
+{"sample_id": "tr_048", "div2k_id": "0848", "degradations": ["low_light"]}
+{"sample_id": "tr_049", "div2k_id": "0849", "degradations": ["noise"]}
+{"sample_id": "tr_050", "div2k_id": "0850", "degradations": ["blur"]}
+{"sample_id": "tr_051", "div2k_id": "0851", "degradations": ["low_light"]}
+{"sample_id": "tr_052", "div2k_id": "0852", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_053", "div2k_id": "0853", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_054", "div2k_id": "0854", "degradations": ["blur"]}
+{"sample_id": "tr_055", "div2k_id": "0855", "degradations": ["noise"]}
+{"sample_id": "tr_056", "div2k_id": "0856", "degradations": ["low_light"]}
+{"sample_id": "tr_057", "div2k_id": "0857", "degradations": ["noise"]}
+{"sample_id": "tr_058", "div2k_id": "0858", "degradations": ["blur"]}
+{"sample_id": "tr_059", "div2k_id": "0859", "degradations": ["low_light"]}
+{"sample_id": "tr_060", "div2k_id": "0860", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_061", "div2k_id": "0861", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_062", "div2k_id": "0862", "degradations": ["blur"]}
+{"sample_id": "tr_063", "div2k_id": "0863", "degradations": ["noise"]}
+{"sample_id": "tr_064", "div2k_id": "0864", "degradations": ["low_light"]}
+{"sample_id": "tr_065", "div2k_id": "0865", "degradations": ["noise"]}
+{"sample_id": "tr_066", "div2k_id": "0866", "degradations": ["blur"]}
+{"sample_id": "tr_067", "div2k_id": "0867", "degradations": ["low_light"]}
+{"sample_id": "tr_068", "div2k_id": "0868", "degradations": ["noise", "blur"]}
+{"sample_id": "tr_069", "div2k_id": "0869", "degradations": ["noise", "low_light"]}
+{"sample_id": "tr_070", "div2k_id": "0870", "degradations": ["blur"]}

@@ -1,7 +1,7 @@
 {
-  "version": "0.1",
-  "purpose": "Day 1-2 smoke — synthetic patches. Trio replaces with DIV2K paths in v1.0.",
-  "split_ratio": { "train": 0.7, "val": 0.15, "test": 0.15 },
+  "version": "1.0",
+  "note": "Group first pass: DIV2K valid HR (100) split 70/15/15. Train zip too slow for now. Trio can grow later.",
+  "source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/ (HF mirror Anbinh93/diffIQA)",
   "patch_size": 128,
   "seeds": {
     "global": 82610,
@@ -9,5 +9,11 @@
     "blur": 82612,
     "low_light": 82613
   },
-  "held_out_combo_test_only": ["low_light", "blur"]
+  "held_out_combo_test_only": [
+    "low_light",
+    "blur"
+  ],
+  "n_train": 70,
+  "n_val": 15,
+  "n_test": 15
 }

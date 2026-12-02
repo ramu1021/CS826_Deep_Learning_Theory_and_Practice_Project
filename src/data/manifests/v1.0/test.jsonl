@@ -1,5 +1,15 @@
-{"sample_id": "te_001", "div2k_id": "0701", "degradations": ["noise"]}
-{"sample_id": "te_002", "div2k_id": "0702", "degradations": ["blur"]}
-{"sample_id": "te_003", "div2k_id": "0703", "degradations": ["low_light"]}
-{"sample_id": "te_004", "div2k_id": "0704", "degradations": ["low_light", "blur"]}
-{"sample_id": "te_005", "div2k_id": "0705", "degradations": ["noise", "blur"]}
+{"sample_id": "te_001", "div2k_id": "0886", "degradations": ["noise"]}
+{"sample_id": "te_002", "div2k_id": "0887", "degradations": ["blur"]}
+{"sample_id": "te_003", "div2k_id": "0888", "degradations": ["low_light"]}
+{"sample_id": "te_004", "div2k_id": "0889", "degradations": ["noise", "blur"]}
+{"sample_id": "te_005", "div2k_id": "0890", "degradations": ["noise", "low_light"]}
+{"sample_id": "te_006", "div2k_id": "0891", "degradations": ["blur"]}
+{"sample_id": "te_007", "div2k_id": "0892", "degradations": ["noise"]}
+{"sample_id": "te_008", "div2k_id": "0893", "degradations": ["low_light"]}
+{"sample_id": "te_009", "div2k_id": "0894", "degradations": ["noise", "blur"]}
+{"sample_id": "te_010", "div2k_id": "0895", "degradations": ["low_light"]}
+{"sample_id": "te_011", "div2k_id": "0896", "degradations": ["noise"]}
+{"sample_id": "te_012", "div2k_id": "0897", "degradations": ["blur"]}
+{"sample_id": "te_013", "div2k_id": "0898", "degradations": ["noise", "low_light"]}
+{"sample_id": "te_014", "div2k_id": "0899", "degradations": ["noise"]}
+{"sample_id": "te_015", "div2k_id": "0900", "degradations": ["low_light", "blur"]}

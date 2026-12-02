@@ -41,5 +41,9 @@ def load_center_patch(div2k_id, patch_size=PATCH_SIZE, crop_index=0):
 
 
 def dataset_available():
-    train = div2k_root() / "DIV2K_train_HR"
-    return train.is_dir() and any(train.glob("*.png"))
+    root = div2k_root()
+    train = root / "DIV2K_train_HR"
+    valid = root / "DIV2K_valid_HR"
+    return (train.is_dir() and any(train.glob("*.png"))) or (
+        valid.is_dir() and any(valid.glob("*.png"))
+    )
