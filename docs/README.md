@@ -2,7 +2,7 @@
 
 1. Read the team [`README.md`](../README.md).  
 2. Open **your** personal guide below.  
-3. For the assessed report, use [`report/`](report/README.md) (notes only — write the real text yourselves).
+3. For the assessed report, use **only** [`report/`](report/README.md) — full fact dictionary for the group.
 
 | You | Guide |
 |-----|--------|

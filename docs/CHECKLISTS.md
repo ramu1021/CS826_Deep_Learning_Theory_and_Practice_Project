@@ -58,7 +58,7 @@ CPU, batch 2, patch 128, L1, Adam 1e-3, 8 epochs.
 | g02–g06 | train each model, save best val ckpt |
 | g07 | compare on test |
 
-Full table + write-up notes: [`report/`](report/README.md)
+Full dictionary for writing: [`report/`](report/README.md) (use that folder only)
 
 ---
 

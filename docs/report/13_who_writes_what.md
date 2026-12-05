@@ -1,19 +1,17 @@
-# Who can draft which report part
-
-Agree on a call. Suggested split:
+# Who writes what (suggested)
 
 | Section | Suggested people |
 |---------|------------------|
-| Abstract + intro | Jaswanth (lead), Ashwini checks wording |
+| Abstract + intro | Jaswanth (lead), Ashwini checks |
 | Related work / refs | Ashwini + anyone |
-| Data & anti-leakage | Data trio (Jaswanth, Ashwini, Pranesh) |
+| Data & anti-leakage | Data trio |
 | Autoencoder | Pranesh, Jayasuriya |
 | DnCNN | Karishma, AGARAMUTHALVAN |
 | U-Net | Jaswanth, Karishma |
 | MPRNet-lite | Jaswanth, Pranesh |
 | Restormer-lite | Pranesh, Ashwini |
-| Results table + discussion | Jayasuriya + AGARAMUTHALVAN (QA leads), all check |
+| Results + discussion | Jayasuriya, AGARAMUTHALVAN, all check |
 | Conclusion | Jaswanth + one other |
 | Cover sheet % | All six together |
 
-Everyone must still **read the full report** before submit.
+Everyone must read the full draft before Myplace upload.

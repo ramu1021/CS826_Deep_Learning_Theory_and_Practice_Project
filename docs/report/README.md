@@ -1,20 +1,62 @@
-# Report pack (Group 10)
+# Group 10 — Report dictionary (use ONLY this folder)
 
-Use this folder when you write the **assessed report**.  
-These files are **notes and facts** — not the final submission. Write the report in **your own words**. CS826 does not allow GenAI to write the submission.
+Everything you need to write the assessed report is **inside `docs/report/`**.  
+You do **not** need to open other repo folders for facts. Write the final report in **your own words** using the course rules in `01_coursework_rules.md`.
 
-| File | What it is |
-|------|------------|
-| [`outline.md`](outline.md) | Suggested section order (10–15 pages) |
-| [`method_notes.md`](method_notes.md) | How we set up data and models |
-| [`results_table.md`](results_table.md) | Numbers from first CPU run |
-| [`results_table.csv`](results_table.csv) | Same numbers as CSV |
-| [`observations.md`](observations.md) | What we noticed (edit as a group) |
-| [`limits.md`](limits.md) | Honest limits / what went wrong |
-| [`abstract_plan.md`](abstract_plan.md) | Bullet plan for 150–200 word abstract |
-| [`intro_plan.md`](intro_plan.md) | Bullet plan for introduction |
-| [`who_writes_what.md`](who_writes_what.md) | Who can draft which part |
-| [`references_starter.md`](references_starter.md) | Papers / links to cite |
-| [`cover_sheet_notes.md`](cover_sheet_notes.md) | Evidence ideas for % |
+**Title:** Blind All-in-One Image Restoration Under Single and Compound Degradations  
+**Module:** CS826 · Group 10 · 6 students
 
-Also keep using: [`../CHECKLISTS.md`](../CHECKLISTS.md) · [`../../PROJECT.md`](../../PROJECT.md) · [`../../runs/comparison.csv`](../../runs/comparison.csv)
+---
+
+## How to use (simple)
+
+1. Read [`00_start_here.md`](00_start_here.md)  
+2. Use the numbered files below as a dictionary while writing  
+3. Put figures from [`figures/`](figures/) into the Word/PDF report  
+4. Copy numbers from [`tables/`](tables/) — do not invent results  
+
+---
+
+## Dictionary index
+
+| File | What it has |
+|------|-------------|
+| [`00_start_here.md`](00_start_here.md) | One-page overview of the whole project |
+| [`01_coursework_rules.md`](01_coursework_rules.md) | Full CS826 report rules (sections, marks, submit, integrity, licenses) |
+| [`02_team_and_roles.md`](02_team_and_roles.md) | Who owns what |
+| [`03_data_dictionary.md`](03_data_dictionary.md) | DIV2K, split, seeds, corruptions, why data is small |
+| [`04_models_dictionary.md`](04_models_dictionary.md) | All five models in plain words + params |
+| [`05_training_and_eval.md`](05_training_and_eval.md) | Loss, epochs, metrics, fair test rules |
+| [`06_results_first_pass.md`](06_results_first_pass.md) | Main comparison table (8 epochs, all 5) |
+| [`07_followup_unet_dncnn.md`](07_followup_unet_dncnn.md) | Longer U-Net / DnCNN runs + figure notes |
+| [`08_observations.md`](08_observations.md) | What we saw / discussion points |
+| [`09_limits.md`](09_limits.md) | Honest limits (incl. transformers + small data) |
+| [`10_outline.md`](10_outline.md) | Report section order |
+| [`11_abstract_plan.md`](11_abstract_plan.md) | Abstract checklist (150–200 words) |
+| [`12_intro_plan.md`](12_intro_plan.md) | Intro bullet plan |
+| [`13_who_writes_what.md`](13_who_writes_what.md) | Draft split for the group |
+| [`14_references.md`](14_references.md) | Papers / links to cite |
+| [`15_cover_sheet.md`](15_cover_sheet.md) | Contribution % draft |
+| [`16_glossary.md`](16_glossary.md) | Simple word list |
+| [`17_experiment_log.md`](17_experiment_log.md) | Run IDs and what happened |
+
+### Tables (numbers)
+
+| File | Content |
+|------|---------|
+| [`tables/first_pass_comparison.csv`](tables/first_pass_comparison.csv) | All 5 models, first CPU pass |
+| [`tables/first_pass_comparison.json`](tables/first_pass_comparison.json) | Same, JSON |
+| [`tables/followup_loss_curves.csv`](tables/followup_loss_curves.csv) | U-Net 25 ep + DnCNN 15 ep losses |
+
+### Figures (for the report)
+
+| File | Content |
+|------|---------|
+| [`figures/loss_curves_unet_dncnn.png`](figures/loss_curves_unet_dncnn.png) | Train/val L1 curves |
+| [`figures/qual_unet_dncnn.png`](figures/qual_unet_dncnn.png) | Qualitative: te_001, te_004, te_015 |
+
+---
+
+## Reminder
+
+This folder is a **fact pack** for drafting. Numbers and claims in the MyPlace PDF must match these files; follow `01_coursework_rules.md` for structure and submission.
