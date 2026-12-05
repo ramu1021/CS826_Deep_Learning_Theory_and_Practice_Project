@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
-from src.data.config import MANIFEST_DIR
+from src.data.config import HELD_OUT_COMBO, MANIFEST_DIR
 from src.data.dataset import ManifestSyntheticDataset
 from src.data.manifest_io import has_held_out_combo, load_jsonl
 from src.eval.metrics import count_params, psnr, ssim_simple
@@ -27,12 +27,42 @@ MODELS = {
     "restormer": RestormerLite,
 }
 
+# Subgroups for issue #23 (same frozen test, split by degradation type)
+SUBGROUP_KEYS = (
+    "noise_only",
+    "blur_only",
+    "low_light_only",
+    "seen_compound",
+    "held_out",
+)
+
+
+def subgroup_of(row):
+    d = tuple(sorted(row.get("degradations", [])))
+    held = tuple(sorted(HELD_OUT_COMBO))
+    if d == ("noise",):
+        return "noise_only"
+    if d == ("blur",):
+        return "blur_only"
+    if d == ("low_light",):
+        return "low_light_only"
+    if set(d) >= set(held):
+        return "held_out"
+    if len(d) >= 2:
+        return "seen_compound"
+    return "other"
+
+
+def _mean(xs):
+    return round(sum(xs) / len(xs), 4) if xs else ""
+
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", default="v1.0")
     p.add_argument("--ckpt-dir", default="checkpoints")
     p.add_argument("--out", default="runs/comparison.csv")
+    p.add_argument("--out-subgroups", default="runs/comparison_subgroups.csv")
     args = p.parse_args()
 
     device = torch.device("cpu")
@@ -43,6 +73,7 @@ def main():
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     rows_out = []
+    subgroup_out = []
 
     for name, factory in MODELS.items():
         model = factory().to(device)
@@ -57,9 +88,8 @@ def main():
 
         all_psnr = []
         all_ssim = []
-        held_psnr = []
-        held_ssim = []
         times = []
+        buckets = {k: {"psnr": [], "ssim": []} for k in SUBGROUP_KEYS}
 
         with torch.no_grad():
             for i, (deg, clean) in enumerate(loader):
@@ -71,10 +101,13 @@ def main():
                 s = ssim_simple(out, clean)
                 all_psnr.append(p)
                 all_ssim.append(s)
-                if has_held_out_combo(test_rows[i]):
-                    held_psnr.append(p)
-                    held_ssim.append(s)
+                key = subgroup_of(test_rows[i])
+                if key in buckets:
+                    buckets[key]["psnr"].append(p)
+                    buckets[key]["ssim"].append(s)
 
+        held_psnr = buckets["held_out"]["psnr"]
+        held_ssim = buckets["held_out"]["ssim"]
         row = {
             "model": name,
             "params": n_params,
@@ -88,14 +121,36 @@ def main():
         rows_out.append(row)
         print(row)
 
+        for key in SUBGROUP_KEYS:
+            subgroup_out.append(
+                {
+                    "model": name,
+                    "subgroup": key,
+                    "n": len(buckets[key]["psnr"]),
+                    "psnr": _mean(buckets[key]["psnr"]),
+                    "ssim": _mean(buckets[key]["ssim"]),
+                }
+            )
+
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows_out[0].keys()))
         w.writeheader()
         w.writerows(rows_out)
 
-    summary = {"manifest": args.manifest, "n_test": len(test_rows), "rows": rows_out}
+    with open(args.out_subgroups, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["model", "subgroup", "n", "psnr", "ssim"])
+        w.writeheader()
+        w.writerows(subgroup_out)
+
+    summary = {
+        "manifest": args.manifest,
+        "n_test": len(test_rows),
+        "rows": rows_out,
+        "subgroups": subgroup_out,
+    }
     Path(args.out).with_suffix(".json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("wrote", args.out)
+    print("wrote", args.out_subgroups)
 
 
 if __name__ == "__main__":

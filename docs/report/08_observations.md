@@ -26,8 +26,15 @@ Edit wording as a group. Do not invent numbers.
 - Held-out compound tests generalisation.  
 - Small data is a bigger problem for attention / larger nets.
 
-## Still nice to add before submit (optional)
+## Figures available
 
-- [ ] Train/val curves for MPRNet / Restormer / Autoencoder too  
-- [ ] More qualitative examples for all five  
-- [ ] Colab GPU longer train if time
+- First-pass AE / MPRNet / Restormer curves: `figures/loss_curves_all5.png`  
+- U-Net/DnCNN longer follow-up: `figures/loss_curves_unet_dncnn.png`  
+- Qual all five (frozen ckpts): `figures/qual_all5.png`  
+- Qual U-Net/DnCNN follow-up: `figures/qual_unet_dncnn.png`  
+- Subgroup numbers: `tables/first_pass_subgroups.csv`
+
+## Still optional before submit
+
+- [ ] Colab GPU longer train if time  
+- [ ] Extra qualitative IDs beyond te_001 / te_004 / te_015

@@ -86,13 +86,16 @@ Full dictionary for writing: [`report/`](report/README.md) (use that folder only
 
 MPRNet-lite best on this short run. U-Net weaker (probably needs more epochs).
 
+**Subgroups** (PSNR): see `runs/comparison_subgroups.csv` / `docs/report/tables/first_pass_subgroups.csv`  
+(noise / blur / low_light / seen compound / held-out).
+
 ---
 
 ## Submit checklist
 
 - [ ] Report 10–15 pp (own words)  
 - [ ] Abstract 150–200 words  
-- [ ] One notebook  
+- [x] One notebook (`notebooks/CS826_Group10_coursework.ipynb` — self-contained, no `src` needed)  
 - [ ] Cover sheet 100%  
 - [x] DIV2K noted  
 - [x] No secrets in repo  

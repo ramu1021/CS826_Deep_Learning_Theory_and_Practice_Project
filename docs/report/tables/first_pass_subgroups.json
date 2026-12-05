@@ -1,0 +1,177 @@
+[
+  {
+    "model": "autoencoder",
+    "subgroup": "noise_only",
+    "n": "4",
+    "psnr": "16.8722",
+    "ssim": "0.5199"
+  },
+  {
+    "model": "autoencoder",
+    "subgroup": "blur_only",
+    "n": "3",
+    "psnr": "15.7664",
+    "ssim": "0.4856"
+  },
+  {
+    "model": "autoencoder",
+    "subgroup": "low_light_only",
+    "n": "3",
+    "psnr": "15.815",
+    "ssim": "0.6316"
+  },
+  {
+    "model": "autoencoder",
+    "subgroup": "seen_compound",
+    "n": "4",
+    "psnr": "14.6507",
+    "ssim": "0.2668"
+  },
+  {
+    "model": "autoencoder",
+    "subgroup": "held_out",
+    "n": "1",
+    "psnr": "22.5687",
+    "ssim": "0.4409"
+  },
+  {
+    "model": "dncnn",
+    "subgroup": "noise_only",
+    "n": "4",
+    "psnr": "24.8537",
+    "ssim": "0.8817"
+  },
+  {
+    "model": "dncnn",
+    "subgroup": "blur_only",
+    "n": "3",
+    "psnr": "24.4669",
+    "ssim": "0.9551"
+  },
+  {
+    "model": "dncnn",
+    "subgroup": "low_light_only",
+    "n": "3",
+    "psnr": "16.9776",
+    "ssim": "0.8223"
+  },
+  {
+    "model": "dncnn",
+    "subgroup": "seen_compound",
+    "n": "4",
+    "psnr": "20.9032",
+    "ssim": "0.9224"
+  },
+  {
+    "model": "dncnn",
+    "subgroup": "held_out",
+    "n": "1",
+    "psnr": "20.2596",
+    "ssim": "0.0106"
+  },
+  {
+    "model": "unet",
+    "subgroup": "noise_only",
+    "n": "4",
+    "psnr": "17.1847",
+    "ssim": "0.5683"
+  },
+  {
+    "model": "unet",
+    "subgroup": "blur_only",
+    "n": "3",
+    "psnr": "15.6611",
+    "ssim": "0.5059"
+  },
+  {
+    "model": "unet",
+    "subgroup": "low_light_only",
+    "n": "3",
+    "psnr": "17.296",
+    "ssim": "0.7411"
+  },
+  {
+    "model": "unet",
+    "subgroup": "seen_compound",
+    "n": "4",
+    "psnr": "14.8363",
+    "ssim": "0.3528"
+  },
+  {
+    "model": "unet",
+    "subgroup": "held_out",
+    "n": "1",
+    "psnr": "17.3678",
+    "ssim": "0.1984"
+  },
+  {
+    "model": "mprnet",
+    "subgroup": "noise_only",
+    "n": "4",
+    "psnr": "21.6632",
+    "ssim": "0.8252"
+  },
+  {
+    "model": "mprnet",
+    "subgroup": "blur_only",
+    "n": "3",
+    "psnr": "26.6074",
+    "ssim": "0.9616"
+  },
+  {
+    "model": "mprnet",
+    "subgroup": "low_light_only",
+    "n": "3",
+    "psnr": "20.2594",
+    "ssim": "0.9249"
+  },
+  {
+    "model": "mprnet",
+    "subgroup": "seen_compound",
+    "n": "4",
+    "psnr": "23.2696",
+    "ssim": "0.94"
+  },
+  {
+    "model": "mprnet",
+    "subgroup": "held_out",
+    "n": "1",
+    "psnr": "24.8739",
+    "ssim": "0.5893"
+  },
+  {
+    "model": "restormer",
+    "subgroup": "noise_only",
+    "n": "4",
+    "psnr": "24.6055",
+    "ssim": "0.8694"
+  },
+  {
+    "model": "restormer",
+    "subgroup": "blur_only",
+    "n": "3",
+    "psnr": "24.868",
+    "ssim": "0.9574"
+  },
+  {
+    "model": "restormer",
+    "subgroup": "low_light_only",
+    "n": "3",
+    "psnr": "18.5731",
+    "ssim": "0.8946"
+  },
+  {
+    "model": "restormer",
+    "subgroup": "seen_compound",
+    "n": "4",
+    "psnr": "21.2953",
+    "ssim": "0.931"
+  },
+  {
+    "model": "restormer",
+    "subgroup": "held_out",
+    "n": "1",
+    "psnr": "24.2559",
+    "ssim": "0.5047"
+  }
+]

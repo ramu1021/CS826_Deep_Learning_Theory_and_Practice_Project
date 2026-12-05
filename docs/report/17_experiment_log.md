@@ -11,6 +11,11 @@
 | g07 | Compare on frozen test | `tables/first_pass_comparison.csv` |
 | k01 | Karishma U-Net 25 ep | test PSNR ~19.5; best val ep 22 |
 | k02 | Karishma DnCNN 15 ep | test PSNR ~20.7; held-out SSIM still odd |
-| k03 | Figures | loss curves + qualitative grid in `figures/` |
+| k03 | Figures | U-Net/DnCNN follow-up loss + qual |
+| g08 | Subgroup compare (#23) | `tables/first_pass_subgroups.csv` |
+| g09 | Curve log (AE/MPRNet/Restormer 8 ep; no ckpt overwrite) | `runs/first_pass_loss_curves.csv` + `figures/loss_curves_all5.png` |
+| g10 | Qual all 5 models | `figures/qual_all5.png` |
+
+Note: U-Net/DnCNN first-pass curve retrain skipped (too slow on CPU); use follow-up curves in `figures/loss_curves_unet_dncnn.png` for those two.
 
 Device for main pass: CPU, 16 threads available on the laptop used for the first run.

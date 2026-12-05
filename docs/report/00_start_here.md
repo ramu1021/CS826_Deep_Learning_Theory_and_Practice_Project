@@ -35,6 +35,11 @@ Restormer-lite close. U-Net weaker on this short run (improved later with more e
 
 Fair method + clear comparison + honest limits — **not** “we beat SOTA.”
 
+## Notebook
+
+Main coursework notebook: `notebooks/CS826_Group10_coursework.ipynb`  
+(data → models → eval → table, with each pair’s section)
+
 ## Next files to open
 
 - Rules → `01_coursework_rules.md`  

@@ -26,8 +26,11 @@ All five models: forward OK, backward OK, a few train steps OK.
 | Params | Model size |
 | ms/img | Rough CPU time per image |
 | Held-out PSNR/SSIM | Score only on low_light+blur test sample |
+| Subgroup PSNR/SSIM | Same test split by type: noise / blur / low_light / seen compound / held-out |
 
 SSIM in our code is a **simple** version (good enough for coursework table, not a fancy multi-scale package).
+
+Subgroup table: `tables/first_pass_subgroups.csv` (from `python -m src.eval.compare`).
 
 ## Fair comparison rules
 
@@ -35,6 +38,7 @@ SSIM in our code is a **simple** version (good enough for coursework table, not 
 - Same corruptions / seeds policy  
 - Same test for all five  
 - Do not tune on test  
+- Report subgroups + overall (issue #23)
 
 ## Follow-up training (not overwriting first-pass CSV)
 

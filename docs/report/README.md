@@ -46,14 +46,18 @@ You do **not** need to open other repo folders for facts. Write the final report
 |------|---------|
 | [`tables/first_pass_comparison.csv`](tables/first_pass_comparison.csv) | All 5 models, first CPU pass |
 | [`tables/first_pass_comparison.json`](tables/first_pass_comparison.json) | Same, JSON |
+| [`tables/first_pass_subgroups.csv`](tables/first_pass_subgroups.csv) | Per-degradation subgroups (#23) |
+| [`tables/first_pass_loss_curves.csv`](tables/first_pass_loss_curves.csv) | AE / MPRNet / Restormer 8-ep curves |
 | [`tables/followup_loss_curves.csv`](tables/followup_loss_curves.csv) | U-Net 25 ep + DnCNN 15 ep losses |
 
 ### Figures (for the report)
 
 | File | Content |
 |------|---------|
-| [`figures/loss_curves_unet_dncnn.png`](figures/loss_curves_unet_dncnn.png) | Train/val L1 curves |
-| [`figures/qual_unet_dncnn.png`](figures/qual_unet_dncnn.png) | Qualitative: te_001, te_004, te_015 |
+| [`figures/loss_curves_all5.png`](figures/loss_curves_all5.png) | First-pass L1: AE + MPRNet + Restormer (U-Net/DnCNN → follow-up fig) |
+| [`figures/loss_curves_unet_dncnn.png`](figures/loss_curves_unet_dncnn.png) | Longer U-Net/DnCNN curves |
+| [`figures/qual_all5.png`](figures/qual_all5.png) | Qual: all 5 on te_001 / te_004 / te_015 |
+| [`figures/qual_unet_dncnn.png`](figures/qual_unet_dncnn.png) | Follow-up U-Net/DnCNN qual |
 
 ---
 
