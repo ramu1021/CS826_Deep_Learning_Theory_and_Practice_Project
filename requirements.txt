@@ -2,6 +2,8 @@ torch>=2.0
 torchvision>=0.15
 numpy>=1.24
 pillow>=10.0
+matplotlib>=3.7
 tqdm>=4.65
 huggingface_hub>=0.20
 # optional: pyarrow if using fetch_div2k_subset
+# notebook only needs: torch, matplotlib

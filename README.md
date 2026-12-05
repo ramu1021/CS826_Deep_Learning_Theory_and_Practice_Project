@@ -73,9 +73,13 @@ Branches and PR flow → [`CONTRIBUTING.md`](CONTRIBUTING.md).
 ```
 README.md   PROJECT.md   CONTRIBUTING.md
 docs/README.md + six personal guides + CHECKLISTS.md
+docs/report/     ← write the assessed report from here
 src/data/   src/models/<name>/   src/train/   src/eval/
-notebooks/                    requirements.txt
+notebooks/CS826_Group10_coursework.ipynb   ← MyPlace code upload
+requirements.txt
 ```
+
+**MyPlace:** report PDF + notebook + cover sheet → see [`docs/report/18_submission.md`](docs/report/18_submission.md).
 
 **Setup (local):** `python -m venv .venv` then install from `requirements.txt` (+ torch).  
 **Smoke:** `.\.venv\Scripts\python -m src.train.smoke gate`  

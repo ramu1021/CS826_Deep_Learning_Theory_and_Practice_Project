@@ -35,10 +35,11 @@ You do **not** need to open other repo folders for facts. Write the final report
 | [`11_abstract_plan.md`](11_abstract_plan.md) | Abstract checklist (150–200 words) |
 | [`12_intro_plan.md`](12_intro_plan.md) | Intro bullet plan |
 | [`13_who_writes_what.md`](13_who_writes_what.md) | Draft split for the group |
-| [`14_references.md`](14_references.md) | Papers / links to cite |
+| [`14_references.md`](14_references.md) | Full IEEE refs + BibTeX (DIV2K, 5 models, SSIM, PyTorch) |
 | [`15_cover_sheet.md`](15_cover_sheet.md) | Contribution % draft |
 | [`16_glossary.md`](16_glossary.md) | Simple word list |
 | [`17_experiment_log.md`](17_experiment_log.md) | Run IDs and what happened |
+| [`18_submission.md`](18_submission.md) | What to upload on MyPlace |
 
 ### Tables (numbers)
 
@@ -61,6 +62,15 @@ You do **not** need to open other repo folders for facts. Write the final report
 
 ---
 
+## Submission files (outside this folder but needed)
+
+| Upload | Path |
+|--------|------|
+| Notebook (code) | `notebooks/CS826_Group10_coursework.ipynb` |
+| Report PDF | Write using this dictionary → export with MyPlace template |
+| Cover sheet | Fill from `15_cover_sheet.md` |
+
 ## Reminder
 
-This folder is a **fact pack** for drafting. Numbers and claims in the MyPlace PDF must match these files; follow `01_coursework_rules.md` for structure and submission.
+This folder is a **fact pack** for drafting. Numbers in the MyPlace PDF must match `tables/` / `figures/`.  
+Notebook = runnable demo of the method. Full DIV2K results stay in the report tables.

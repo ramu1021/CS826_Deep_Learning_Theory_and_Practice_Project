@@ -35,14 +35,20 @@ Restormer-lite close. U-Net weaker on this short run (improved later with more e
 
 Fair method + clear comparison + honest limits — **not** “we beat SOTA.”
 
-## Notebook
+## Notebook (for MyPlace code upload)
 
-Main coursework notebook: `notebooks/CS826_Group10_coursework.ipynb`  
-(data → models → eval → table, with each pair’s section)
+File: `notebooks/CS826_Group10_coursework.ipynb`  
+Self-contained (no `src` folder needed). Uses small synthetic patches so it runs anywhere.  
+**Report tables still use DIV2K numbers** from `tables/` — say both in Methodology.
+
+## Submit
+
+See `18_submission.md` for exact MyPlace uploads.
 
 ## Next files to open
 
 - Rules → `01_coursework_rules.md`  
 - Data detail → `03_data_dictionary.md`  
 - Numbers → `06_results_first_pass.md`  
-- Writing plan → `10_outline.md`
+- Writing plan → `10_outline.md`  
+- Submit list → `18_submission.md`

@@ -45,3 +45,13 @@ Subgroup table: `tables/first_pass_subgroups.csv` (from `python -m src.eval.comp
 Karishma later trained U-Net longer (25 epochs) and DnCNN (15 epochs).  
 Numbers are in `07_followup_unet_dncnn.md` and `tables/followup_loss_curves.csv`.  
 First-pass baseline stays in `tables/first_pass_comparison.csv`.
+
+## Notebook vs full project runs
+
+| | Report / `tables/` | Coursework notebook |
+|--|--------------------|---------------------|
+| Data | DIV2K valid HR (100), patch 128 | Small synthetic patches (runs anywhere) |
+| Train | 8 ep CPU first pass (+ follow-ups) | 5 ep demo inside notebook |
+| Code upload | — | `notebooks/CS826_Group10_coursework.ipynb` |
+
+Same task idea (blind restore, 5 models, held-out dark+blur). Use DIV2K numbers in the report tables.

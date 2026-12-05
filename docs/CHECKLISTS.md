@@ -93,11 +93,10 @@ MPRNet-lite best on this short run. U-Net weaker (probably needs more epochs).
 
 ## Submit checklist
 
-- [ ] Report 10–15 pp (own words)  
+- [ ] Report 10–15 pp (own words) — use [`report/`](report/README.md)  
 - [ ] Abstract 150–200 words  
-- [x] One notebook (`notebooks/CS826_Group10_coursework.ipynb` — self-contained, no `src` needed)  
-- [ ] Cover sheet 100%  
+- [x] One notebook (`notebooks/CS826_Group10_coursework.ipynb` — self-contained)  
+- [ ] Cover sheet 100% — [`report/15_cover_sheet.md`](report/15_cover_sheet.md)  
 - [x] DIV2K noted  
 - [x] No secrets in repo  
-
-See [`report/cover_sheet_notes.md`](report/cover_sheet_notes.md) for % draft.
+- [ ] Upload list followed — [`report/18_submission.md`](report/18_submission.md)
